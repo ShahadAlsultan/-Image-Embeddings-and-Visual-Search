@@ -1,0 +1,11 @@
+torch
+torchvision
+open_clip_torch
+datasets
+faiss-cpu
+numpy
+pillow
+matplotlib
+scikit-learn
+pandas
+jupyter
