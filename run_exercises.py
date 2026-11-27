@@ -25,29 +25,29 @@ OUTPUTS_DIR = os.path.join(SCRIPT_DIR, "outputs")
 
 def save_pair_figure(metadata_df, embeddings, i, j, title, filename):
     sim = float(cosine_similarity(embeddings[i], embeddings[j])[0, 0])
-    fig, axes = plt.subplots(1, 2, figsize=(5, 3.4))
+    fig, axes = plt.subplots(1, 2, figsize=(5, 3.6))
     for ax, idx in zip(axes, [i, j]):
         ax.imshow(Image.open(metadata_df.iloc[idx]["filepath"]))
-        ax.set_title(metadata_df.iloc[idx]["category"], fontsize=11, pad=8)
+        ax.set_title(metadata_df.iloc[idx]["category"], fontsize=11, pad=10)
         ax.axis("off")
-    fig.suptitle(f"{title}\ncosine similarity = {sim:.4f}", fontsize=12, y=1.08)
-    fig.tight_layout()
-    fig.savefig(os.path.join(OUTPUTS_DIR, filename), bbox_inches="tight", dpi=150)
+    fig.suptitle(f"{title}\ncosine similarity = {sim:.4f}", fontsize=12)
+    fig.subplots_adjust(top=0.72, bottom=0.03, left=0.03, right=0.97, wspace=0.15)
+    fig.savefig(os.path.join(OUTPUTS_DIR, filename), dpi=150)
     plt.close(fig)
     return sim
 
 
 def save_results_figure(results, title, filename):
-    fig, axes = plt.subplots(1, len(results), figsize=(3 * len(results), 3.6))
+    fig, axes = plt.subplots(1, len(results), figsize=(3 * len(results), 3.8))
     if len(results) == 1:
         axes = [axes]
     for ax, r in zip(axes, results):
         ax.imshow(Image.open(r["filepath"]))
-        ax.set_title(f"{r['category']}\n{r['score']:.3f}", fontsize=11, pad=8)
+        ax.set_title(f"{r['category']}\n{r['score']:.3f}", fontsize=11, pad=10)
         ax.axis("off")
-    fig.suptitle(title, fontsize=13, y=1.1)
-    fig.tight_layout()
-    fig.savefig(os.path.join(OUTPUTS_DIR, filename), bbox_inches="tight", dpi=150)
+    fig.suptitle(title, fontsize=13)
+    fig.subplots_adjust(top=0.72, bottom=0.03, left=0.02, right=0.98, wspace=0.1)
+    fig.savefig(os.path.join(OUTPUTS_DIR, filename), dpi=150)
     plt.close(fig)
 
 
