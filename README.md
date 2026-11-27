@@ -29,6 +29,24 @@ image collection (bed, chair, couch, table, wardrobe — 24 images each) under `
 Results print to the terminal, and every figure (similarity comparisons, retrieval results, filtered results)
 is saved as a PNG under `outputs/`.
 
+## Results
+
+**Cosine similarity — same category vs. different category**
+
+![Same category](outputs/exercise3_same_category.png)
+![Different category](outputs/exercise3_different_category.png)
+
+**Retrieval — image query and text query**
+
+![Image query](outputs/exercise4_image_query.png)
+![Text query](outputs/exercise4_text_query.png)
+
+**Category/metadata filtering**
+
+![Unfiltered](outputs/exercise5_unfiltered.png)
+![Filtered to bed](outputs/exercise5_filter_bed.png)
+![Filtered to table](outputs/exercise5_filter_table.png)
+
 ## Contents
 
 - `data_prep.py` — builds the local furniture image collection + metadata from CIFAR-100.
